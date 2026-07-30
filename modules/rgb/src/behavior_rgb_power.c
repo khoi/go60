@@ -17,14 +17,17 @@
 #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
 struct rgb_power_state {
-    bool activity_active;
+    enum zmk_activity_state activity_state;
     bool suspended;
     bool restore;
 };
 
-static int apply_rgb_power(struct rgb_power_state *state, bool activity_active) {
-    state->activity_active = activity_active;
-    bool active = activity_active || zmk_battery_state_of_charge() > 90;
+static int apply_rgb_power(struct rgb_power_state *state,
+                           enum zmk_activity_state activity_state) {
+    state->activity_state = activity_state;
+    bool active = activity_state == ZMK_ACTIVITY_ACTIVE ||
+                  (activity_state == ZMK_ACTIVITY_IDLE &&
+                   zmk_battery_state_of_charge() > 90);
 
     if (active) {
         if (!state->suspended) {
@@ -64,7 +67,7 @@ static int rgb_power_pressed(struct zmk_behavior_binding *binding,
     ARG_UNUSED(event);
 
     const struct device *device = zmk_behavior_get_binding(binding->behavior_dev);
-    return apply_rgb_power(device->data, binding->param1);
+    return apply_rgb_power(device->data, (enum zmk_activity_state)binding->param1);
 }
 
 static const struct behavior_driver_api rgb_power_driver_api = {
@@ -73,7 +76,7 @@ static const struct behavior_driver_api rgb_power_driver_api = {
 };
 
 static struct rgb_power_state rgb_power_state = {
-    .activity_active = true,
+    .activity_state = ZMK_ACTIVITY_ACTIVE,
 };
 
 #define RGB_POWER_INST(n)                                                                          \
@@ -85,7 +88,7 @@ DT_INST_FOREACH_STATUS_OKAY(RGB_POWER_INST)
 static int rgb_battery_listener(const zmk_event_t *event) {
     ARG_UNUSED(event);
 
-    apply_rgb_power(&rgb_power_state, rgb_power_state.activity_active);
+    apply_rgb_power(&rgb_power_state, rgb_power_state.activity_state);
     return ZMK_EV_EVENT_BUBBLE;
 }
 
@@ -99,7 +102,7 @@ static int apply_rgb_power_policy(void) {
         .behavior_dev = DEVICE_DT_NAME(DT_DRV_INST(0)),
     };
     struct zmk_behavior_binding resolved = binding;
-    resolved.param1 = zmk_activity_get_state() == ZMK_ACTIVITY_ACTIVE;
+    resolved.param1 = zmk_activity_get_state();
 
     return zmk_behavior_invoke_binding(
         &resolved,
