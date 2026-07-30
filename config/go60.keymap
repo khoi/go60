@@ -698,7 +698,7 @@
 };
 
 &cirque_lh_listener {
-    input-processors = <&zip_xy_scaler 2 1>, <&zip_xy_to_scroll_mapper>;
+    input-processors = <&zip_xy_scaler 1 1>, <&zip_xy_to_scroll_mapper>;
 };
 
 &cirque_rh_listener {
