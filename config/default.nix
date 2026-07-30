@@ -6,7 +6,7 @@ let
   config = ./.;
   common = {
     keymap = "${config}/go60.keymap";
-    extraModules = [ ../modules/battery-color ];
+    extraModules = [ ../modules/rgb ];
   };
   go60_left = firmware.zmk.override (common // {
     board = "go60_lh";

@@ -851,6 +851,10 @@
             compatible = "go60,behavior-battery-color";
             #binding-cells = <0>;
         };
+        rgb_power: rgb_power {
+            compatible = "go60,behavior-rgb-power";
+            #binding-cells = <1>;
+        };
     };
 };
 

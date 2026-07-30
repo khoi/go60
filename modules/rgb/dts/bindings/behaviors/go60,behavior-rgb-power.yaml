@@ -1,0 +1,5 @@
+description: RGB power state
+
+compatible: "go60,behavior-rgb-power"
+
+include: one_param.yaml

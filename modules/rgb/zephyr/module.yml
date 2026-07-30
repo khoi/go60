@@ -1,4 +1,4 @@
-name: go60_battery_color
+name: go60_rgb
 build:
   cmake: .
   settings:
