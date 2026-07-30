@@ -1,0 +1,5 @@
+name: go60_battery_color
+build:
+  cmake: .
+  settings:
+    dts_root: .

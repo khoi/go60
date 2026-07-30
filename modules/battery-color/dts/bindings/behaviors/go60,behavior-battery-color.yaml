@@ -1,0 +1,5 @@
+description: Battery level color
+
+compatible: "go60,behavior-battery-color"
+
+include: zero_param.yaml

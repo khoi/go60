@@ -32,6 +32,7 @@ bindings = layer_names.to_h do |name|
 end
 
 colors = keymap.scan(/^\s*#define\s+(\w+)_RGB\s+(0x[0-9A-Fa-f]{6})/).to_h.transform_values { |value| "##{value.delete_prefix("0x")}" }
+colors["BAT"] = "#FFFF00"
 rgb_binding_sets = keymap.scan(/^\s*#define[ \t]+(\w+)(?:\(([^)]*)\))?[ \t]+\\\n((?:[^\n]*\\\n)*[^\n]*)/).to_h do |name, parameters, body|
   [name, [parameters.to_s.split(",").map(&:strip), body]]
 end

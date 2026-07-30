@@ -283,6 +283,7 @@
   #define ___ &ug BLK_RGB
   #define DUG &ug DUG_RGB
   #define LAC &ug LAC_RGB
+  #define BAT &battery_color
 
   //
   // underglow for keyboard locks on the Base layer
@@ -300,7 +301,7 @@
   #define SLO COR
 
   #define BASE_TYPING_RGB(A, S, D, F, J, K, L, SEMI) \
-    ___ ___ ___ ___ ___ ___                                     ___ ___ ___ ___ ___ ___ \
+    ___ ___ ___ ___ ___ BAT                                     BAT ___ ___ ___ ___ ___ \
     ___ ___ ___ ___ ___ ___                                     ___ ___ ___ ___ ___ ___ \
     ___ A   S   D   F   ___                                     ___ J   K   L   SEMI ___ \
     MAJ ___ ___ ___ ___ ___                                     ___ ___ ___ ___ ___ GRN \
@@ -675,6 +676,7 @@
   #undef DUG_RGB
   #undef LAC
   #undef LAC_RGB
+  #undef BAT
 
   #undef BSL
   #undef BNL
@@ -844,7 +846,12 @@
 
 /* Custom Defined Behaviors */
 / {
-
+    behaviors {
+        battery_color: battery_color {
+            compatible = "go60,behavior-battery-color";
+            #binding-cells = <0>;
+        };
+    };
 };
 
 /* Automatically generated macro definitions */
