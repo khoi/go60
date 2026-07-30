@@ -45,5 +45,3 @@ Print the [single-page A4 layer map](./output/pdf/go60-layout.pdf).
 ```sh
 ./flash.sh
 ```
-
-Connect the USB cable to the right half during normal use.

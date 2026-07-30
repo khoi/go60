@@ -125,5 +125,4 @@ flash_half right GO60RHBOOT 'Magic + \' K
 
 printf '\nBoth halves are flashed.\n'
 printf 'Disconnect USB, switch both halves off, then switch both on.\n'
-printf 'Connect USB to the right half for wired use.\n'
 printf 'If pairing or settings behave unexpectedly, factory-reset and re-pair both halves.\n'
