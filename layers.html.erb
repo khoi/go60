@@ -83,7 +83,7 @@
   positions.push({x:5.2,y:4.1,r:12.5},{x:6.4,y:4.4,r:25},{x:7.5,y:4.95,r:37},{x:9.15,y:5.5,r:-37},{x:10.15,y:4.8,r:-25},{x:11.3,y:4.3,r:-12.5});
   const keycodes = {EQUAL:"=",MINUS:"−",BSLH:"\\",FSLH:"/",SQT:"′",SINGLE_QUOTE:"′",COMMA:",",DOT:".",SEMI:";",GRAVE:"\u0060",LBKT:"[",RBKT:"]",SPACE:"Space",BSPC:"⌫",DEL:"Del",RET:"Enter",ESC:"Esc",TAB:"Tab",LEFT:"←",RIGHT:"→",UP:"↑",DOWN:"↓",HOME:"Home",END:"End",PG_UP:"Pg↑",PG_DN:"Pg↓",K_APP:"Menu",PSCRN:"PrtSc",SLCK:"ScrLk",PAUSE_BREAK:"Pause",INS:"Ins",CAPS:"Caps",KP_N0:"0",KP_N1:"1",KP_N2:"2",KP_N3:"3",KP_N4:"4",KP_N5:"5",KP_N6:"6",KP_N7:"7",KP_N8:"8",KP_N9:"9",KP_MINUS:"−",KP_PLUS:"+",KP_SLASH:"/",KP_MULTIPLY:"×",KP_ENTER:"Enter",KP_DOT:".",KP_NUM:"Num"};
   const shifted = {N1:"!",N2:"@",N3:"#",N4:"$",N5:"%",N6:"^",N7:"&",N8:"*",N9:"(",N0:")",MINUS:"_",EQUAL:"+",LBKT:"{",RBKT:"}",BSLH:"|",SEMI:":",SQT:'"',SINGLE_QUOTE:'"',COMMA:"<",DOT:">",FSLH:"?",GRAVE:"~",TAB:"⇧Tab"};
-  const modifiers = {LCTRL:{symbol:"⌃",name:"Control"},RCTRL:{symbol:"⌃",name:"Control"},LALT:{symbol:"⌥",name:"Option"},RALT:{symbol:"⌥",name:"Option"},LGUI:{symbol:"⌘",name:"Command"},RGUI:{symbol:"⌘",name:"Command"},LSHFT:{symbol:"⇧",name:"Shift"},RSHFT:{symbol:"⇧",name:"Shift"}};
+  const modifiers = {LCTRL:{symbol:"⌃",name:"L Ctrl"},RCTRL:{symbol:"⌃",name:"R Ctrl"},LALT:{symbol:"⌥",name:"L Option"},RALT:{symbol:"⌥",name:"R Option"},LGUI:{symbol:"⌘",name:"L Cmd"},RGUI:{symbol:"⌘",name:"R Cmd"},LSHFT:{symbol:"⇧",name:"L Shift"},RSHFT:{symbol:"⇧",name:"R Shift"}};
   const iconPaths = {
     bluetooth:["M7 7l10 10-5 5V2l5 5L7 17"],
     download:["M12 3v12m-5-5 5 5 5-5M5 21h14"],
@@ -120,10 +120,10 @@
     SLCK:legend("⇳","Scroll Lock")
   };
   const formatKeycode = expression => {
-    const wrapper = expression.match(/^(LS|LG|LA|LC)\((.*)\)$/);
+    const wrapper = expression.match(/^(LS|RS|LG|RG|LA|RA|LC|RC)\((.*)\)$/);
     if (wrapper) {
-      if (wrapper[1] === "LS" && shifted[wrapper[2]]) return shifted[wrapper[2]];
-      return {LS:"⇧",LG:"⌘",LA:"⌥",LC:"⌃"}[wrapper[1]] + formatKeycode(wrapper[2]);
+      if ((wrapper[1] === "LS" || wrapper[1] === "RS") && shifted[wrapper[2]]) return shifted[wrapper[2]];
+      return {LS:"⇧",RS:"⇧",LG:"⌘",RG:"⌘",LA:"⌥",RA:"⌥",LC:"⌃",RC:"⌃"}[wrapper[1]] + formatKeycode(wrapper[2]);
     }
     if (/^N\d$/.test(expression)) return expression.slice(1);
     return keycodes[expression] || expression.replaceAll("_", " ");

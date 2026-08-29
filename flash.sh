@@ -32,6 +32,22 @@ cancel() {
   exit 130
 }
 
+should_flash_left_half() {
+  local response
+
+  while true; do
+    printf '\nFlash the left half? [Y/n] '
+    IFS= read -r -s -n 1 response </dev/tty || fail "could not read from the terminal"
+    printf '\n'
+
+    case $response in
+      '' | [Yy]) return 0 ;;
+      [Nn]) return 1 ;;
+      *) printf 'Press Y or Enter to flash it, or N to skip it.\n' ;;
+    esac
+  done
+}
+
 wait_for_volume() {
   local label=$1
   local volume
@@ -114,15 +130,24 @@ trap cancel INT TERM
 
 printf 'GO60 firmware flash\n'
 printf 'Firmware: %s\n' "$firmware"
-printf 'Both halves must receive this file. Keep this terminal open.\n'
+printf 'Both halves should use this file. Keep this terminal open.\n'
 printf 'Press Control-C at any time to stop waiting.\n'
 
-flash_half left GO60LHBOOT 'Magic + Tab' D
+left_skipped=0
+if should_flash_left_half; then
+  flash_half left GO60LHBOOT 'Magic + Tab' D
+  printf '\nDisconnect the left half, then prepare the right half.\n'
+else
+  left_skipped=1
+  printf 'Left half skipped. Prepare the right half.\n'
+fi
 
-printf '\nDisconnect the left half, then prepare the right half.\n'
+flash_half right GO60RHBOOT "Magic + \\" K
 
-flash_half right GO60RHBOOT 'Magic + \' K
-
-printf '\nBoth halves are flashed.\n'
+if ((left_skipped)); then
+  printf '\nRight half is flashed. Left half was skipped.\n'
+else
+  printf '\nBoth halves are flashed.\n'
+fi
 printf 'Disconnect USB, switch both halves off, then switch both on.\n'
 printf 'If pairing or settings behave unexpectedly, factory-reset and re-pair both halves.\n'

@@ -869,7 +869,7 @@
             #binding-cells = <0>;
             tap-ms = <1>;
             wait-ms = <1>;
-            bindings = <&kp LG(LS(RIGHT))>;
+            bindings = <&kp RG(RS(RIGHT))>;
         };
 
         // Cursor Layer - Extend Word (seq) - TailorKey
@@ -879,7 +879,7 @@
             #binding-cells = <0>;
             tap-ms = <1>;
             wait-ms = <1>;
-            bindings = <&kp LA(LS(RIGHT))>;
+            bindings = <&kp RA(RS(RIGHT))>;
         };
 
         // Cursor Layer macos - Select Line (seq) - TailorKey
@@ -1036,9 +1036,9 @@
 
         layer_Base {
             bindings = <
-            &kp EQUAL                         &kp N1                        &kp N2                        &kp N3                         &kp N4  &kp N5                                                                                                     &kp N6                          &kp N7                         &kp N8                         &kp N9                             &kp N0         &kp MINUS
+            &kp GRAVE                         &kp N1                        &kp N2                        &kp N3                         &kp N4  &kp N5                                                                                                     &kp N6                          &kp N7                         &kp N8                         &kp N9                             &kp N0         &kp MINUS
               &kp TAB                          &kp Q                         &kp W                         &kp E                          &kp R   &kp T                                                                                                      &kp Y                           &kp U                          &kp I                          &kp O                              &kp P          &kp BSLH
-              &kp ESC  &hrm_left_pinky LCTRL A  &hrm_left_ring LALT S  &hrm_left_middle LGUI D  &hrm_left_index LSHFT F   &kp G                                                                                                      &kp H  &hrm_right_index RSHFT J  &hrm_right_middle LGUI K  &hrm_right_ring LALT L  &hrm_right_pinky RCTRL SEMI           &kp SQT
+              &kp ESC  &hrm_left_pinky LCTRL A  &hrm_left_ring LALT S  &hrm_left_middle LGUI D  &hrm_left_index LSHFT F   &kp G                                                                                                      &kp H  &hrm_right_index RSHFT J  &hrm_right_middle RGUI K  &hrm_right_ring RALT L  &hrm_right_pinky RCTRL SEMI           &kp SQT
  &magic LAYER_Magic 0                          &kp Z                         &kp X                         &kp C                          &kp V   &kp B                                                                                                      &kp N                           &kp M                      &kp COMMA                        &kp DOT                           &kp FSLH  &td_LAYER_Keypad
                                                                           &kp HOME                      &kp LEFT                      &kp RIGHT                                                                                                                                           &kp DOWN                         &kp UP                        &kp END
                                                                                                                                                          &lt LAYER_Cursor BSPC  &lt LAYER_Keypad DEL  &kp LSHFT  &kp RALT  &kp RET  &lt LAYER_Symbol SPACE
@@ -1059,10 +1059,10 @@
         layer_Symbol {
             bindings = <
      &kp GRAVE      &kp COMMA    &kp LS(N9)            &kp LS(N0)       &kp SEMI       &kp DOT                                                                               &none      &none        &none                &none     &none   &none
-    &kp LS(N1)       &kp LBKT  &kp LS(LBKT)          &kp LS(RBKT)       &kp RBKT  &kp LS(FSLH)                                                                           &kp GRAVE    &kp DEL  &kp LS(TAB)              &kp INS   &kp ESC   &none
-    &kp LS(N3)     &kp LS(N6)     &kp EQUAL         &kp LS(MINUS)     &kp LS(N4)    &kp LS(N8)                                                                &kp LS(SINGLE_QUOTE)   &kp BSPC      &kp TAB            &kp SPACE   &kp RET   &none
- &kp LS(GRAVE)  &kp LS(COMMA)  &kp LS(BSLH)             &kp MINUS    &kp LS(DOT)      &kp FSLH                                                                             &kp SQT  &sk LSHFT    &sk LCTRL             &sk LALT  &sk LGUI   &none
-                                    &kp SQT  &kp LS(SINGLE_QUOTE)  &kp LS(EQUAL)                                                                                                     &kp BSLH   &kp LS(N7)  &symb_dotdot_v1_TKZ
+    &kp LS(N1)       &kp LBKT  &kp LS(LBKT)          &kp LS(RBKT)       &kp RBKT  &kp LS(FSLH)                                                                           &kp GRAVE    &kp DEL  &kp RS(TAB)              &kp INS   &kp ESC   &none
+    &kp LS(N3)     &kp LS(N6)     &kp EQUAL         &kp LS(MINUS)     &kp LS(N4)    &kp LS(N8)                                                                &kp RS(SINGLE_QUOTE)   &kp BSPC      &kp TAB            &kp SPACE   &kp RET   &none
+ &kp LS(GRAVE)  &kp LS(COMMA)  &kp LS(BSLH)             &kp MINUS    &kp LS(DOT)      &kp FSLH                                                                             &kp SQT  &sk RSHFT    &sk RCTRL             &sk RALT  &sk RGUI   &none
+                                    &kp SQT  &kp LS(SINGLE_QUOTE)  &kp LS(EQUAL)                                                                                                     &kp BSLH   &kp RS(N7)  &symb_dotdot_v1_TKZ
                                                                                                 &kp LS(N5)  &kp LS(SEMI)  &kp LS(N2)   &none   &none   &none
             >;
         };
@@ -1070,10 +1070,10 @@
         layer_Cursor {
             bindings = <
      &none    &kp ESC                        &kp INS                    &kp LS(TAB)    &kp DEL      &none                                                                                                                                       &none        &none      &kp K_APP  &kp PAUSE_BREAK   &kp SLCK      &none
-  &kp CAPS    &kp RET                  &kp LS(LG(Z))                      &kp LG(Z)   &kp BSPC  &kp LG(X)                                                                                                                                   &kp LG(X)  &kp LS(TAB)      &kp LG(Z)    &kp LS(LG(Z))    &kp TAB  &kp PSCRN
- &sk LSHFT  &kp LCTRL                       &kp LALT                       &kp LGUI  &kp LSHFT  &kp LG(C)                                                                                                                                   &kp LG(C)     &kp LEFT         &kp UP         &kp DOWN  &kp RIGHT  &sk RSHFT
- &kp LG(L)  &kp LG(A)  &cur_SELECT_LINE_macos_v1_TKZ  &cur_SELECT_WORD_macos_v1_TKZ  &kp LG(F)  &kp LG(V)                                                                                                                                   &kp LG(V)     &kp HOME      &kp PG_UP        &kp PG_DN    &kp END  &kp LG(L)
-                                               &none                  &kp LS(LG(G))  &kp LG(G)                                                                                                                                                           &kp LG(F)  &kp LS(LG(G))        &kp LG(G)
+  &kp CAPS    &kp RET                  &kp LS(LG(Z))                      &kp LG(Z)   &kp BSPC  &kp LG(X)                                                                                                                                   &kp RG(X)  &kp RS(TAB)      &kp RG(Z)    &kp RS(RG(Z))    &kp TAB  &kp PSCRN
+ &sk LSHFT  &kp LCTRL                       &kp LALT                       &kp LGUI  &kp LSHFT  &kp LG(C)                                                                                                                                   &kp RG(C)     &kp LEFT         &kp UP         &kp DOWN  &kp RIGHT  &sk RSHFT
+ &kp LG(L)  &kp LG(A)  &cur_SELECT_LINE_macos_v1_TKZ  &cur_SELECT_WORD_macos_v1_TKZ  &kp LG(F)  &kp LG(V)                                                                                                                                   &kp RG(V)     &kp HOME      &kp PG_UP        &kp PG_DN    &kp END  &kp RG(L)
+                                               &none                  &kp LS(LG(G))  &kp LG(G)                                                                                                                                                           &kp RG(F)  &kp RS(RG(G))        &kp RG(G)
                                                                                                             &none  &mod_tab_v2_TKZ LGUI  &kp LG(F3)  &cur_SELECT_NONE_v1_TKZ  &cur_EXTEND_LINE_macos_v1_TKZ  &cur_EXTEND_WORD_macos_v1_TKZ
             >;
         };
@@ -1081,11 +1081,11 @@
         layer_Gaming {
             bindings = <
    &kp ESC     &kp N1    &kp N2  &kp N3  &kp N4  &kp N5                                                                &kp N6    &kp N7    &kp N8         &kp N9       &kp N0      &kp MINUS
-   &kp RET    &kp TAB     &kp Q   &kp W   &kp E   &kp R                                                                 &kp Y     &kp U     &kp I          &kp O        &kp P  &kp LS(EQUAL)
- &kp GRAVE  &kp LSHFT     &kp A   &kp S   &kp D   &kp F                                                                 &kp H     &kp J     &kp K          &kp L     &kp SEMI    &kp LS(SQT)
-     &kp B  &kp LCTRL     &kp Z   &kp X   &kp C   &kp V                                                                 &kp N     &kp M    &kp UP  &kp LS(COMMA)  &kp LS(DOT)       &kp LGUI
+   &kp RET    &kp TAB     &kp Q   &kp W   &kp E   &kp R                                                                 &kp Y     &kp U     &kp I          &kp O        &kp P  &kp RS(EQUAL)
+ &kp GRAVE  &kp LSHFT     &kp A   &kp S   &kp D   &kp F                                                                 &kp H     &kp J     &kp K          &kp L     &kp SEMI    &kp RS(SQT)
+     &kp B  &kp LCTRL     &kp Z   &kp X   &kp C   &kp V                                                                 &kp N     &kp M    &kp UP  &kp RS(COMMA)  &kp RS(DOT)       &kp RGUI
                        &kp LALT   &kp T   &kp G                                                                                &kp LEFT  &kp DOWN      &kp RIGHT
-                                                         &kp SPACE  &kp LSHFT  &kp LCTRL  &kp BSPC  &kp LALT  &kp RET
+                                                         &kp SPACE  &kp LSHFT  &kp LCTRL  &kp BSPC  &kp RALT  &kp RET
             >;
         };
 
