@@ -3,6 +3,7 @@
 My personal firmware for the Moergo Go60 layout
 Open the [interactive layer map](./layout-preview.html).
 Print the [single-page A4 layer map](./output/pdf/go60-layout.pdf).
+Set the [5K](./output/wallpaper/go60-wallpaper-5120x2880.png) or [MacBook](./output/wallpaper/go60-wallpaper-3024x1964.png) wallpaper as your desktop picture.
 
 ## Layers
 

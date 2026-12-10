@@ -14,6 +14,10 @@
   </div>
   <svg id="go60-board" viewBox="0 0 1070 410" role="img"></svg>
 </div>
+<main id="go60-wallpaper" hidden>
+  <h1 class="go60-wordmark">GO60</h1>
+  <div class="go60-wallpaper-grid"></div>
+</main>
 <style>
   :root {
     color-scheme: light dark;
@@ -52,21 +56,91 @@
   #go60-layer-map .go60-meta { justify-content: space-between; margin: 0.75rem 0 0.35rem; }
   #go60-layer-map #go60-layer-status { font-weight: 500; }
   #go60-layer-map #go60-board { display: block; height: auto; width: 100%; }
-  #go60-layer-map .go60-key { stroke: var(--border); stroke-width: 1.5; }
-  #go60-layer-map .go60-key-label { font-weight: 500; pointer-events: none; }
-  #go60-layer-map .go60-key-primary { font-size: calc(var(--font-size-base) * 0.82); }
-  #go60-layer-map .go60-key-secondary { font-size: calc(var(--font-size-base) * 0.55); font-weight: 400; }
-  #go60-layer-map .go60-key-hold { font-size: calc(var(--font-size-base) * 0.48); }
-  #go60-layer-map .go60-key-corner { font-size: calc(var(--font-size-base) * 0.68); }
-  #go60-layer-map .go60-key-icon { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-  #go60-layer-map .go60-inherited { fill: var(--muted-foreground); }
+  .go60-key { stroke: var(--border); stroke-width: 1.5; }
+  .go60-key-label { font-weight: 500; pointer-events: none; }
+  .go60-key-primary { font-size: calc(var(--font-size-base) * 0.82); }
+  .go60-key-secondary { font-size: calc(var(--font-size-base) * 0.55); font-weight: 400; }
+  .go60-key-hold { font-size: calc(var(--font-size-base) * 0.48); }
+  .go60-key-corner { font-size: calc(var(--font-size-base) * 0.68); }
+  .go60-key-icon { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+  .go60-inherited { fill: var(--muted-foreground); }
   body.go60-snapshot { color-scheme: light; padding: 0; }
   body.go60-snapshot .viz-controls, body.go60-snapshot .go60-meta { display: none; }
+  body.go60-wallpaper {
+    --muted: rgb(255 255 255 / 5%);
+    --border: rgb(255 255 255 / 11%);
+    --foreground: rgb(255 255 255 / 88%);
+    background:
+      radial-gradient(circle at 12% 18%, rgb(110 86 207 / 30%), transparent 38%),
+      radial-gradient(circle at 88% 85%, rgb(0 162 199 / 22%), transparent 42%),
+      radial-gradient(circle at 70% 8%, rgb(255 197 61 / 9%), transparent 30%),
+      radial-gradient(circle at 25% 95%, rgb(214 64 159 / 12%), transparent 35%),
+      #06070b;
+    color-scheme: dark;
+    height: 100vh;
+    overflow: hidden;
+    padding: 0;
+  }
+  body.go60-wallpaper::before {
+    background-image: radial-gradient(rgb(255 255 255 / 7%) 1px, transparent 1.2px);
+    background-size: 1.6vw 1.6vw;
+    content: "";
+    inset: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+    position: fixed;
+  }
+  body.go60-wallpaper #go60-layer-map { display: none; }
+  #go60-wallpaper {
+    --card-width: min(43vw, 59vh * 1070 / 410 / 2);
+    align-content: center;
+    display: grid;
+    height: 100vh;
+    justify-items: center;
+    padding: 6vh 4vw 9vh;
+    position: relative;
+  }
+  #go60-wallpaper .go60-wordmark {
+    background: linear-gradient(90deg, #7CE2FE, #6E56CF 30%, #D6409F 55%, #FFC53D 80%, #BDEE63);
+    background-clip: text;
+    color: transparent;
+    font-size: 1.6vw;
+    font-weight: 800;
+    letter-spacing: 0.6em;
+    margin: 0 0 3.2vh;
+    padding-left: 0.6em;
+  }
+  #go60-wallpaper .go60-wallpaper-grid {
+    column-gap: 3vw;
+    display: grid;
+    grid-template-columns: repeat(2, var(--card-width));
+    row-gap: 4vh;
+  }
+  #go60-wallpaper .go60-card-header {
+    align-items: baseline;
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+    display: flex;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: calc(var(--card-width) * 0.0135);
+    gap: 1em;
+    letter-spacing: 0.18em;
+    margin: 0 1% 1.2vh;
+    padding-bottom: 0.7vh;
+    text-transform: uppercase;
+  }
+  #go60-wallpaper .go60-card-index { color: rgb(255 255 255 / 30%); }
+  #go60-wallpaper .go60-card-name { color: rgb(255 255 255 / 92%); font-weight: 700; }
+  #go60-wallpaper .go60-card-reach { color: rgb(255 255 255 / 38%); margin-left: auto; }
+  #go60-wallpaper svg { display: block; overflow: visible; width: 100%; }
+  #go60-wallpaper .go60-lit { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--key-color) 70%, transparent)) drop-shadow(0 0 16px color-mix(in srgb, var(--key-color) 30%, transparent)); }
+  #go60-wallpaper .go60-inherited-key { opacity: 0.28; }
+  #go60-wallpaper .go60-inherited { display: none; }
 </style>
 <script>
 (() => {
   const parameters = new URLSearchParams(location.search);
+  const wallpaperLayers = parameters.get("wallpaper")?.split(",");
   document.body.classList.toggle("go60-snapshot", parameters.has("snapshot"));
+  document.body.classList.toggle("go60-wallpaper", Boolean(wallpaperLayers));
   const root = document.getElementById("go60-layer-map");
   const controls = root.querySelector("#go60-layer-controls");
   const status = root.querySelector("#go60-layer-status");
@@ -204,10 +278,7 @@
     });
     parent.append(icon);
   };
-  const render = index => {
-    const layer = layers[index];
-    controls.querySelectorAll("button").forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === index)));
-    status.textContent = (index + 1) + " · " + (layer.colors ? layer.name + " · Custom Device-tree RGB override" : layer.name + " · No per-layer RGB override");
+  const drawBoard = (board, layer) => {
     board.replaceChildren();
     const title = svgElement("title");
     title.textContent = layer.name + " layer";
@@ -216,9 +287,11 @@
     board.append(title, description);
     layer.bindings.forEach((binding, keyIndex) => {
       const position = positions[keyIndex];
-      const color = layer.colors?.[keyIndex];
+      const rawColor = layer.colors?.[keyIndex];
+      const color = wallpaperLayers && rawColor === "#000000" ? undefined : rawColor;
       const inherited = layer.own[keyIndex] === "0";
       const group = svgElement("g");
+      if (inherited) group.setAttribute("class", "go60-inherited-key");
       group.setAttribute("transform", "translate(" + (position.x * 60 + 10) + " " + (position.y * 60 + 10) + ") rotate(" + position.r + " 27 27)");
       group.setAttribute("aria-label", keyNames[keyIndex] + ": " + binding + (inherited ? ", inherited" : ""));
       const keyTitle = svgElement("title");
@@ -229,6 +302,10 @@
       rect.setAttribute("height", "54");
       rect.setAttribute("rx", "8");
       rect.setAttribute("fill", color || "var(--muted)");
+      if (color) {
+        rect.classList.add("go60-lit");
+        rect.style.setProperty("--key-color", color);
+      }
       const keyColor = textColor(color);
       const keyLegend = formatBinding(binding);
       group.setAttribute("fill", keyColor);
@@ -248,6 +325,41 @@
       board.append(group);
     });
   };
+  const render = index => {
+    const layer = layers[index];
+    controls.querySelectorAll("button").forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === index)));
+    status.textContent = (index + 1) + " · " + (layer.colors ? layer.name + " · Custom Device-tree RGB override" : layer.name + " · No per-layer RGB override");
+    drawBoard(board, layer);
+  };
+  const reachLabel = name => {
+    if (name === layerNames[0]) return "default";
+    const tap = layers[0].bindings.find(binding => binding.startsWith("&lt ") && formatLayer(binding.split(" ")[1]) === name);
+    return tap ? "hold " + formatKeycode(tap.split(" ")[2]) : "";
+  };
+  if (wallpaperLayers) {
+    const wallpaper = document.getElementById("go60-wallpaper");
+    wallpaper.hidden = false;
+    wallpaper.querySelector(".go60-wallpaper-grid").append(...wallpaperLayers.map(name => {
+      const index = layerNames.indexOf(name);
+      if (index < 0) throw new Error("Unknown layer " + name);
+      const card = document.createElement("section");
+      const header = document.createElement("header");
+      header.className = "go60-card-header";
+      [["go60-card-index", String(index + 1).padStart(2, "0")], ["go60-card-name", name], ["go60-card-reach", reachLabel(name)]].forEach(([className, text]) => {
+        const span = document.createElement("span");
+        span.className = className;
+        span.textContent = text;
+        header.append(span);
+      });
+      const svg = svgElement("svg");
+      svg.setAttribute("viewBox", "0 0 1070 410");
+      svg.setAttribute("role", "img");
+      drawBoard(svg, layers[index]);
+      card.append(header, svg);
+      return card;
+    }));
+    return;
+  }
   layers.forEach((layer, index) => {
     const button = document.createElement("button");
     button.type = "button";

@@ -80,9 +80,14 @@ raise "Set BROWSER to a headless browser executable" unless browser
 output_stem = output.delete_suffix(File.extname(output))
 images = layers.map { |layer| "#{output_stem}-#{layer[:name].downcase}.png" }
 html_url = "file://#{URI::DEFAULT_PARSER.escape(output)}"
+wallpaper_layers = %w[Base Symbol Cursor Keypad].join(",")
+wallpaper_sizes = [[2560, 1440], [1512, 982]]
+wallpapers = wallpaper_sizes.map { |width, height| File.join(root, "output", "wallpaper", "go60-wallpaper-#{width * 2}x#{height * 2}.png") }
+screenshots = images.each_with_index.map { |image, index| [image, [1070, 410], "snapshot=1&layer=#{index}"] } +
+  wallpapers.zip(wallpaper_sizes).map { |image, size| [image, size, "wallpaper=#{wallpaper_layers}"] }
 
 Dir.mktmpdir(".go60-layers-", File.dirname(output)) do |directory|
-  images.each_with_index do |image, index|
+  screenshots.each do |image, (width, height), query|
     rendered = File.join(directory, File.basename(image))
     _, error, status = Open3.capture3(
       browser,
@@ -92,15 +97,18 @@ Dir.mktmpdir(".go60-layers-", File.dirname(output)) do |directory|
       "--run-all-compositor-stages-before-draw",
       "--force-color-profile=srgb",
       "--force-device-scale-factor=2",
-      "--window-size=1070,410",
+      "--window-size=#{width},#{height}",
       "--screenshot=#{rendered}",
-      "#{html_url}?snapshot=1&layer=#{index}"
+      "#{html_url}?#{query}"
     )
     raise "Failed to render #{image}: #{error.strip}" unless status.success? && File.size?(rendered)
   end
 
-  images.each { |image| FileUtils.mv(File.join(directory, File.basename(image)), image) }
+  screenshots.each do |image, _, _|
+    FileUtils.mkdir_p(File.dirname(image))
+    FileUtils.mv(File.join(directory, File.basename(image)), image)
+  end
 end
 (Dir.glob("#{output_stem}-*.png") - images).each { |image| File.delete(image) }
 
-puts output, images
+puts output, images, wallpapers
